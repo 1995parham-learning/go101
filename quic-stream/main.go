@@ -12,7 +12,7 @@ import (
 	"math/big"
 	"os"
 
-	"github.com/lucas-clemente/quic-go"
+	quic "github.com/quic-go/quic-go"
 )
 
 const (
@@ -58,7 +58,7 @@ func main() {
 }
 
 // handler accepts first stream of the client.
-func handler(conn quic.Connection) {
+func handler(conn *quic.Conn) {
 	stream, err := conn.AcceptStream(context.Background())
 	if err != nil {
 		log.Printf("stream acceptance failed %s", err)
@@ -82,7 +82,7 @@ func client() {
 		NextProtos:         []string{"quic-echo-example"},
 	}
 
-	conn, err := quic.DialAddr(addr, tlsConf, nil)
+	conn, err := quic.DialAddr(context.Background(), addr, tlsConf, nil)
 	if err != nil {
 		log.Fatalf("cannot dial to server %s", err)
 	}
