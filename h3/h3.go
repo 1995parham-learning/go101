@@ -1,6 +1,10 @@
 package main
 
-import "github.com/uber/h3-go/v4"
+import (
+	"log"
+
+	"github.com/uber/h3-go/v4"
+)
 
 func main() {
 	// H3 index: 613280304353771519 (resolution 8)
@@ -30,7 +34,10 @@ func main() {
 
 	//H3 index: 613280304703995903 (resolution 7)
 	snappH3Index := h3.Cell(608776704730595327)
-	snappChildren := snappH3Index.Children(12)
+	snappChildren, err := snappH3Index.Children(12)
+	if err != nil {
+		log.Fatal(err)
+	}
 	for c := 0; c < len(snappChildren); c++ {
 		print("'")
 		print(snappChildren[c].String())

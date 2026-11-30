@@ -1,5 +1,5 @@
 module h3
 
-go 1.18
+go 1.24
 
-require github.com/uber/h3-go/v4 v4.0.0
+require github.com/uber/h3-go/v4 v4.6.0
