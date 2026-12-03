@@ -4,7 +4,6 @@ package main
 import (
 	"github.com/1995parham-learning/go101/jpgsql/model"
 
-	_ "github.com/jackc/pgtype"
 	"go.uber.org/zap"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
